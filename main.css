@@ -1,0 +1,378 @@
+* {
+	box-sizing: border-box;
+	font-family: "Rubik", sans-serif;
+	margin: 0;
+	padding: 0;
+	max-width: 100%;
+}
+:root {
+	--main-color: hsl(238, 40%, 52%);
+	--main-paragraph: hsl(211, 10%, 45%);
+	--main-headers: hsl(212, 24%, 26%);
+}
+body {
+	background-color: #ddd;
+	min-height: 100%;
+}
+.comments {
+	max-width: 730px;
+	padding: 10px 0;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	transition: 0.3s;
+	width: 90%;
+}
+.replyto {
+	max-width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	transition: 0.3s;
+}
+.usercomment {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+.comment {
+	padding: 24px;
+	background-color: white;
+	border-radius: 10px;
+	transition: 0.3s;
+}
+.replied {
+	max-width: 90%;
+	width: 90%;
+}
+.replies {
+	display: flex;
+	flex-direction: column;
+	align-items: end;
+	margin-left: 5%;
+	border-left: #ccc solid 2px;
+	gap: 10px;
+}
+.container {
+	display: flex;
+	gap: 25px;
+	align-items: center;
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	flex: 1;
+	max-width: 100%;
+}
+
+.upvote {
+	background-color: hsl(240, 53%, 92%);
+	padding: 10px;
+	border-radius: 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	height: 100px;
+	width: 40px;
+}
+.upvote .count {
+	color: var(--main-color);
+	font-weight: 500;
+}
+.vote {
+	cursor: pointer;
+	width: 20px;
+	opacity: 0.3;
+	color: var(--main-color);
+	height: 20px;
+	font-weight: 500;
+	justify-content: center;
+	align-items: center;
+	display: flex;
+	background-repeat: no-repeat;
+}
+.vote:hover {
+	opacity: 0.7;
+}
+.voted {
+	opacity: 1 !important;
+}
+
+.top {
+	display: flex;
+	justify-content: space-between;
+}
+.user {
+	display: flex;
+	gap: 18px;
+	align-items: center;
+}
+img {
+	height: 32px;
+	width: 32px;
+}
+.username {
+	color: var(--main-headers);
+	font-weight: 500;
+}
+.date {
+	color: var(--main-paragraph);
+}
+.reply {
+	font-weight: 500;
+	color: var(--main-color);
+	cursor: pointer;
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	align-items: center;
+}
+.icon {
+	width: 15px;
+	height: 15px;
+	background-repeat: no-repeat;
+}
+.reply .icon {
+	background-image: url("images/icon-reply.svg");
+}
+.reply:hover {
+	opacity: 0.5;
+}
+.text .commenttext {
+	color: var(--main-paragraph);
+	font-weight: 400;
+	font-size: 16px;
+}
+.text {
+	max-width: 100%;
+}
+.send {
+	background-color: white;
+	border-radius: 10px;
+	padding: 24px;
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	max-width: min(730px, 90%);
+	margin: 0 auto;
+	margin-bottom: 20px;
+	flex-direction: column;
+	gap: 20px;
+}
+textarea {
+	padding: 20px;
+	border: #ddd 1px solid;
+	border-radius: 10px;
+	outline: none;
+	flex-grow: 1;
+	min-height: 80px;
+	resize: none;
+	cursor: pointer;
+}
+textarea:focus {
+	cursor: auto;
+	border-color: var(--main-color);
+}
+.send input[type="submit"]:hover,
+.button:hover {
+	opacity: 0.5;
+}
+.send input[type="submit"],
+.button {
+	background-color: var(--main-color);
+	border-radius: 10px;
+	cursor: pointer;
+	color: white;
+	font-weight: 500;
+	padding: 10px 15px;
+	border: none;
+	width: 80px;
+	height: 50px;
+	justify-content: center;
+	align-items: center;
+	display: flex;
+}
+.send .container {
+	align-items: flex-start;
+}
+.send form {
+	flex: 1;
+	display: flex;
+	gap: 20px;
+}
+.settings {
+	gap: 15px;
+	display: none;
+}
+.settings > div {
+	display: flex;
+	gap: 8px;
+	font-weight: 500;
+	cursor: pointer;
+	justify-content: center;
+	align-items: center;
+}
+.settings > div:hover {
+	opacity: 0.5;
+}
+.delete {
+	color: red;
+}
+.delete .icon {
+	background-image: url("images/icon-delete.svg");
+}
+.edit {
+	color: var(--main-color);
+}
+.edit .icon {
+	background-image: url("images/icon-edit.svg");
+}
+.currentuser .settings {
+	display: flex;
+}
+.currentuser > .comment .reply {
+	display: none;
+}
+
+.confirm {
+	background-color: rgba(0, 0, 0, 0.308);
+	position: fixed;
+	z-index: 3;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	display: none;
+}
+
+.panal {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	flex-direction: column;
+	gap: 10px;
+	width: 400px;
+	min-height: 150px;
+	background-color: white;
+	padding: 40px;
+	border-radius: 15px;
+}
+.confirm .choice {
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+	gap: 12px;
+}
+.confirm .choice span {
+	min-width: 100px;
+	padding: 15px 15px;
+	border-radius: 10px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: white;
+	text-transform: uppercase;
+	font-weight: 500;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.confirm h3 {
+	color: var(--main-headers);
+}
+.confirm p {
+	font-size: 14px;
+	color: var(--main-paragraph);
+}
+.confirm .no {
+	background-color: #68727e;
+}
+.confirm .yes {
+	background-color: #ee6366;
+}
+.you {
+	background-color: var(--main-color);
+	color: white;
+	font-weight: 500;
+	padding: 2px 5px;
+	font-size: 12px;
+	border-radius: 3px;
+}
+.mention {
+	font-weight: 500;
+	color: var(--main-color);
+}
+.options .reply,
+.options .settings {
+	display: none;
+}
+
+.bottom img {
+	display: none;
+}
+@media (max-width: 768px) {
+	.top > .reply {
+		display: none;
+	}
+	.top > .settings {
+		display: none;
+	}
+
+	.container:not(.sended) {
+		flex-direction: column-reverse;
+		align-items: flex-start;
+	}
+	.upvote {
+		flex-direction: row;
+		height: 30px;
+		width: 80px;
+	}
+	.options .reply {
+		display: flex;
+	}
+	.currentuser .options .settings {
+		display: flex;
+	}
+	.options {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		gap: 10px;
+	}
+	.send img {
+		display: none;
+	}
+	.send form {
+		display: flex;
+		flex-direction: column;
+	}
+	.bottom img {
+		display: block;
+	}
+	.bottom {
+		display: flex;
+		justify-content: space-between;
+	}
+	.settings > div {
+		gap: 4px;
+	}
+	.user {
+		gap: 8px;
+	}
+	.send,.comment
+	{
+		padding: 16px;
+	}
+}
+@media (max-width: 420px) {
+	.panal {
+		width: 90%;
+	}
+	.choice span {
+		max-width: 140px;
+	}
+}
